@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 Thư viện truyện của em</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Tên Truyện Của Em</h1>
+            <p>Chọn chương để bắt đầu đọc</p>
+        </div>
+        
+        <div class="stats">
+            🔥 Đang theo dõi · 💬 12 bình luận
+        </div>
+
+        <ul class="chapter-list" id="chapterList"></ul>
+
+        <div class="footer">
+            <p>Made with ❤️ by Em</p>
+        </div>
+    </div>
+
+    <script>
+        const chapters = [
+            { num: 1, title: "Khởi đầu", file: "chuong1.html" },
+            { num: 2, title: "Gặp gỡ định mệnh", file: "chuong2.html" }
+        ];
+
+        const chapterList = document.getElementById('chapterList');
+        chapters.forEach(ch => {
+            const li = document.createElement('li');
+            li.innerHTML = `<a href="${ch.file}">
+                <span class="chap-num">Chương ${ch.num}</span>
+                <span class="chap-title">${ch.title}</span>
+                <span class="read-btn">📖 Đọc ngay</span>
+            </a>`;
+            chapterList.appendChild(li);
+        });
+    </script>
+</body>
+</html>
